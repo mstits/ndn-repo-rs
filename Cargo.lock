@@ -391,6 +391,7 @@ dependencies = [
  "hex",
  "ndn-tlv",
  "serde_json",
+ "sha2",
  "tokio",
 ]
 
