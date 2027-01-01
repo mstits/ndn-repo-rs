@@ -33,3 +33,7 @@ cd ../ndn-agent-lab
 Use the [MCP policy format](https://github.com/mstits/ndn-mcp-rs) with a required `packet_sha256` for every object. The lab installs static routes with the NDNd control tool inside the private network. A standalone operator must provide routes to the repository face. The server supports the exact unsigned Interest profile in the Rust core and returns the original Data, echoing the incoming LP PIT token.
 
 Trust the expected catalog through a separate channel. Replacing both packets and the catalog would replace the trust anchors. The bundled catalog is for reproducible testing. Data is stored in plaintext. A partial write can leave a directory, but an incomplete set cannot start serving. Capture into a new directory to retry. There is no automatic retention policy, replication, read authorization at the NDN layer or support for segmented objects. Limit access to the forwarder.
+
+## Historical and current authority
+
+This repository preserves exact signed packets under the supplied snapshot catalog. It has no live membership feed. A historical signature check alone cannot establish that a publisher is still authorized. For current decisions use the [live MCP reader](https://github.com/mstits/ndn-mcp-rs#subscribe-to-a-live-peer) with a trusted peer index and current revocation policy. Keep a separate retention and access policy for previously distributed copies.
