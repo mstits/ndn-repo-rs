@@ -4,7 +4,15 @@ This operator tool captures a finite list of original NDN Data packets, verifies
 
 ## Verify and replay the recorded run
 
-Keep the four repositories in the same parent directory. The offline check requires the Rust core and the sample in the agent lab.
+Build on macOS or Linux with a current Rust toolchain. From the parent of this checkout, place the core at the tested revision in a new sibling directory. If you already have a core checkout, compare its revision before building.
+
+```sh
+git clone https://github.com/mstits/ndn-svs-rs.git
+git -C ndn-svs-rs checkout --detach b9d90012263ee20ef92312a9a2b623f964128b9a
+cd ndn-repo-rs
+```
+
+For the sample below, also clone `https://github.com/mstits/ndn-agent-lab.git` as a sibling. The binary and unit tests need only the core.
 
 ```sh
 cargo build --locked
@@ -37,3 +45,11 @@ Trust the expected catalog through a separate channel. Replacing both packets an
 ## Historical and current authority
 
 This repository preserves exact signed packets under the supplied snapshot catalog. It has no live membership feed. A historical signature check alone cannot establish that a publisher is still authorized. For current decisions use the [live MCP reader](https://github.com/mstits/ndn-mcp-rs#subscribe-to-a-live-peer) with a trusted peer index and current revocation policy. Keep a separate retention and access policy for previously distributed copies.
+
+## Contributing
+
+Include a synthetic catalog, the expected packet digest and a test for a missing or mismatched packet. Show that a valid snapshot still verifies without a forwarder. Run `cargo fmt --all --check`, `cargo test --locked` and `cargo clippy --locked --all-targets -- -D warnings` before sending a change. Follow the [security policy](SECURITY.md) for sensitive reports.
+
+## License
+
+The [MIT License](LICENSE) covers the original code and documentation in this repository. Dependencies retain their own licenses.

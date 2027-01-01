@@ -1,0 +1,31 @@
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    # Sibling repositories are fetched anonymously once public.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: ndn-repo-rs
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mstits/ndn-svs-rs
+          ref: b9d90012263ee20ef92312a9a2b623f964128b9a
+          path: ndn-svs-rs
+          persist-credentials: false
+      - name: Test locked dependencies
+        working-directory: ndn-repo-rs
+        run: |
+          cargo fmt --all --check
+          cargo test --workspace --all-features --locked
+          cargo clippy --workspace --all-features --all-targets --locked -- -D warnings
