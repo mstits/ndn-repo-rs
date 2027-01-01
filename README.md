@@ -9,17 +9,17 @@ Keep the four repositories in the same parent directory. The offline check requi
 ```sh
 cargo build --locked
 cargo test --locked
-sample=../ndn-agent-lab/evidence/two-machines-snapshot
+sample=../ndn-agent-lab/evidence/container-snapshot
 target/debug/ndn-repo check "$sample/catalog.json" "$sample"
 ```
 
-This sample comes from a macOS reviewer and an Ubuntu analyst. It preserves the two signed conclusions and their expected digests. Raw observations and Sync traffic stay outside this snapshot.
+This sample comes from a macOS reviewer and an analyst in a Linux container. It preserves the two signed conclusions and their expected digests. Raw observations and Sync traffic stay outside this snapshot.
 
 After following the [agent lab setup](https://github.com/mstits/ndn-agent-lab), replay the signed packets on an isolated, empty NDNd.
 
 ```sh
 cd ../ndn-agent-lab
-.venv/bin/python live.py --restore evidence/two-machines-snapshot
+.venv/bin/python live.py --restore evidence/container-snapshot
 ```
 
 ## Operator commands
