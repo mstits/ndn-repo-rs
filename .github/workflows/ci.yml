@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: mstits/ndn-svs-rs
-          ref: b9d90012263ee20ef92312a9a2b623f964128b9a
+          ref: 06f2e6fbcd368ffada3aa0787dd5e7d7426f2087
           path: ndn-svs-rs
           persist-credentials: false
       - name: Test locked dependencies

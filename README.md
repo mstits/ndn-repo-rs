@@ -8,7 +8,7 @@ Build on macOS or Linux with a current Rust toolchain. From the parent of this c
 
 ```sh
 git clone https://github.com/mstits/ndn-svs-rs.git
-git -C ndn-svs-rs checkout --detach b9d90012263ee20ef92312a9a2b623f964128b9a
+git -C ndn-svs-rs checkout --detach 06f2e6fbcd368ffada3aa0787dd5e7d7426f2087
 cd ndn-repo-rs
 ```
 
